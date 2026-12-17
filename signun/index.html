@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="rm"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Signun Run 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#24386b;touch-action:none;-webkit-user-select:none;user-select:none;font-family:sans-serif;font-weight:600;color:#fff}
+#c{position:fixed;inset:0;width:100%;height:100%}#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}[hidden]{display:none!important}
+.t{text-shadow:0 1px 3px rgba(20,28,55,.7)}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:rgba(16,22,46,.35)}
+h1{margin:0 0 4px;font-size:28px;font-weight:700;color:#ffe9a8}p{margin:2px;font-size:11px;opacity:.85;text-align:center}
+button{font:600 15px sans-serif;color:#fff;border:0;border-radius:14px;background:#d8343f;padding:7px 0;width:220px}
+.g2{background:#2e7d5b}.b2{background:#1f8fa8}
+.b{background:#2f7fd1}.g{background:#4b5387;width:150px;font-size:13px}
+#score{position:fixed;left:16px;top:10px;font-size:15px;opacity:.9}#sub{position:fixed;left:16px;top:30px;font-size:12px;color:#ffe9a8;opacity:.85}#speed{position:fixed;left:16px;top:46px;font-size:11px;opacity:.7}
+#msg{position:fixed;left:0;right:0;top:14%;text-align:center;font-size:16px;color:#ffe9a8;transition:opacity .2s}
+#warn{position:fixed;left:0;right:0;top:5%;text-align:center;font-size:13px;opacity:.85;color:#ffb36b}
+#pbtn,#cbtn{position:fixed;right:14px;top:10px;width:40px;font-size:12px;padding:9px 0;background:rgba(20,28,55,.55)}#cbtn{right:62px;width:52px;font-size:11px}
+#stick{position:fixed;left:0;bottom:0;width:45%;height:75%}
+#ring{position:absolute;left:28px;bottom:18px;width:140px;height:140px;border-radius:50%;background:rgba(20,28,55,.3);border:2px solid rgba(255,255,255,.5)}
+#ring span{position:absolute;font-size:13px;opacity:.7}#knob{position:absolute;left:44px;top:44px;width:52px;height:52px;border-radius:26px;background:rgba(255,255,255,.65)}
+.act{position:fixed;border-radius:50%;background:rgba(216,52,63,.75);border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;touch-action:none}
+#jump{right:24px;bottom:22px;width:104px;height:104px;font-size:12px;opacity:.85}#grab{right:144px;bottom:20px;width:78px;height:78px;font-size:11px;opacity:.85;background:rgba(47,127,209,.75)}
+#bar{position:fixed;right:24px;bottom:136px;width:104px;height:8px;background:rgba(20,28,55,.4)}#charge{height:100%;width:0;background:#ffe9a8}
+#grab{width:88px;height:88px}#grab i{position:absolute;font-style:normal;font-size:10px;opacity:.75;pointer-events:none}
+#grab .u{top:5px}#grab .d{bottom:5px}#grab .l{left:7px}#grab .r{right:7px}
+#grab[data-d=u] .u,#grab[data-d=d] .d,#grab[data-d=l] .l,#grab[data-d=r] .r{color:#ffe9a8;opacity:1;font-size:15px}
+#gname{position:fixed;right:144px;bottom:114px;width:88px;text-align:center;font-size:12px;color:#ffe9a8;white-space:nowrap;pointer-events:none}
+</style></head><body>
+<canvas id="c"></canvas><canvas id="fx" width="320" height="144"></canvas>
+<div id="hud" class="t"><div id="score"></div><div id="sub"></div><div id="speed"></div><div id="msg"></div><div id="warn"></div></div>
+<div id="pad" class="t"><div id="stick"><div id="ring"><span style="left:8px;top:58px">◀</span><span style="right:8px;top:58px">▶</span><span style="left:60px;top:4px">▲</span><span style="left:60px;bottom:4px">▼</span><div id="knob"></div></div></div>
+<div id="jump" class="act">SALT</div><div id="grab" class="act"><i class="u">▲</i><i class="d">▼</i><i class="l">◀</i><i class="r">▶</i>GRAB</div><div id="gname"></div><div id="bar"><div id="charge"></div></div></div>
+<button id="pbtn" class="t" hidden>II</button><button id="cbtn" class="t" hidden>CAM</button>
+<div id="menu" class="screen t"><h1>SIGNUN RUN 3D</h1><button id="free">Cursa libra</button><button id="watch" class="g2">Mirar</button><button id="berg" class="b2"></button><button id="gear" class="b"></button><button id="cam" class="b"></button><button id="snd" class="g"></button>
+<p>Polesch sanester: manar · en l'aria sanester/dretg = turnar, ensi = salto anavant, engiu = salto anavos<br>Sin terra stick engiu: Switch, ensi: anavant<br>Tegnair il salt e laschar ir · tegnair Grab e strisar ensi, engiu, a sanester u a dretg<br>Combo: aterraments cun trick augmentan il multiplicatur fin ×5, ina crudada al metta enavos<br>Sura a dretga «CAM»: perspectiva suandanta u persunala (FPV)<br>Mirar: l'autopilot cuorra. Tutga il visur per cursar sez. Suenter 3 s senza actiun cuorra el danovamain</p></div>
+<div id="pause" class="screen t"><h1>Pausa</h1><button id="resume">Cuntinuar</button><button id="m1" class="g">Menu</button></div>
+<script src="game.js"></script></body></html>
